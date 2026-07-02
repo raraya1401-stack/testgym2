@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+<title>FUERZA — Mi plan de entrenamiento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- PANTALLA 1: BIENVENIDA -->
+  <section id="screen-welcome" class="screen active">
+    <div class="wrap">
+      <div class="eyebrow">Tu plan</div>
+      <h1 class="hero-title">VOLVÉ MÁS<br/>FUERTE<br/>CADA SEMANA</h1>
+
+      <div class="plan-card">
+        <div class="plan-row"><span>Nombre</span><strong id="pv-nombre">—</strong></div>
+        <div class="plan-row"><span>Objetivo</span><strong id="pv-objetivo">—</strong></div>
+        <div class="plan-row"><span>Sesiones / semana</span><strong id="pv-sesiones">—</strong></div>
+        <div class="plan-row"><span>Inicio</span><strong id="pv-inicio">—</strong></div>
+        <div class="plan-row"><span>Final</span><strong id="pv-final">—</strong></div>
+        <div class="plan-obs" id="pv-obs">—</div>
+      </div>
+
+      <button class="btn-primary" id="btn-start">EMPEZAR A ENTRENAR</button>
+      <div class="micro-link" id="btn-reset-all">Borrar todo mi progreso guardado</div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 2: ELEGIR DIA -->
+  <section id="screen-days" class="screen">
+    <div class="wrap">
+      <div class="top-row">
+        <div>
+          <div class="eyebrow">Elegí tu entrenamiento</div>
+          <h2 class="section-title">¿Qué día tocás hoy?</h2>
+        </div>
+      </div>
+
+      <div class="week-picker">
+        <span class="week-label">Semana</span>
+        <div class="week-chips" id="week-chips"></div>
+      </div>
+
+      <div id="days-list" class="days-list"></div>
+    </div>
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="days">Entrenar</button>
+      <button class="nav-btn" data-tab="progress">Progreso</button>
+      <button class="nav-btn" data-tab="plan">Mi plan</button>
+    </nav>
+  </section>
+
+  <!-- PANTALLA 3: ENTRENAMIENTO DEL DIA -->
+  <section id="screen-workout" class="screen">
+    <div class="wrap workout-wrap">
+      <div class="workout-header">
+        <button class="btn-back" id="btn-back-days">←</button>
+        <div>
+          <div class="eyebrow" id="wk-week-label">Semana 1</div>
+          <h2 class="section-title" id="wk-day-title">Día 1</h2>
+          <div class="wk-foco" id="wk-day-foco">—</div>
+        </div>
+      </div>
+
+      <div id="exercise-list" class="exercise-list"></div>
+    </div>
+  </section>
+
+  <!-- PANTALLA: PROGRESO -->
+  <section id="screen-progress" class="screen">
+    <div class="wrap">
+      <div class="eyebrow">Tu historial</div>
+      <h2 class="section-title">Mi Progreso</h2>
+      <div id="progress-summary" class="progress-summary"></div>
+      <div id="progress-list" class="progress-list"></div>
+    </div>
+    <nav class="bottom-nav">
+      <button class="nav-btn" data-tab="days">Entrenar</button>
+      <button class="nav-btn active" data-tab="progress">Progreso</button>
+      <button class="nav-btn" data-tab="plan">Mi plan</button>
+    </nav>
+  </section>
+
+  <!-- PANTALLA: MI PLAN / AJUSTES -->
+  <section id="screen-plan" class="screen">
+    <div class="wrap">
+      <div class="eyebrow">Detalle</div>
+      <h2 class="section-title">Mi Plan</h2>
+      <div class="plan-card" id="plan-detail-card"></div>
+
+      <h3 class="settings-title">Ajustes de descanso</h3>
+      <p class="settings-help">Tiempo por defecto entre series. Podés cambiarlo por tipo de bloque.</p>
+      <div class="rest-settings" id="rest-settings"></div>
+
+      <div class="micro-link danger" id="btn-reset-all-2">Borrar todo mi progreso guardado</div>
+    </div>
+    <nav class="bottom-nav">
+      <button class="nav-btn" data-tab="days">Entrenar</button>
+      <button class="nav-btn" data-tab="progress">Progreso</button>
+      <button class="nav-btn active" data-tab="plan">Mi plan</button>
+    </nav>
+  </section>
+
+</div>
+
+<!-- Timer overlay -->
+<div id="timer-overlay" class="timer-overlay">
+  <div class="timer-card">
+    <div class="timer-exercise" id="timer-exercise-name">—</div>
+    <div class="timer-set" id="timer-set-label">Serie 1 de 4</div>
+    <div class="timer-ring">
+      <svg viewBox="0 0 200 200" class="timer-svg">
+        <circle cx="100" cy="100" r="90" class="timer-track"/>
+        <circle cx="100" cy="100" r="90" class="timer-progress" id="timer-progress-circle"/>
+      </svg>
+      <div class="timer-time" id="timer-time">00:45</div>
+    </div>
+    <div class="timer-actions">
+      <button class="btn-ghost" id="timer-skip">Saltar descanso</button>
+      <button class="btn-round" id="timer-toggle">▶</button>
+      <button class="btn-ghost" id="timer-close">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
